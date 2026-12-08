@@ -80,3 +80,25 @@ Third-party assets keep their own licenses:
   git submodule; its `LICENSE` lives in `themes/PaperMod/`)
 - Google Sans, Stack Sans Headline, Paper Mono — SIL Open Font License 1.1
   (see `static/fonts/*.txt`)
+
+## Deploy troubleshooting
+
+**`[WARNING] It seems that you have run `wrangler deploy` on a Pages project` /
+`[ERROR] Missing entry-point to Worker script or to assets directory`**
+
+Something is running the *Workers* command against this Pages project.
+`wrangler deploy` looks for a Worker entry point (`main`) or an `[assets]` block,
+neither of which a Pages project has. Fix it by using the Pages command:
+
+- Local: `npm run deploy` (runs `wrangler pages deploy public --project-name mygosub`).
+- Dashboard: **Workers & Pages → mygosub → Settings → Build**, then
+  - Build command: `npm run build`
+  - Build output directory: `public`
+  - Deploy command: `npx wrangler pages deploy` (or leave it empty — Pages uploads the
+    output directory itself). Do **not** leave `npx wrangler deploy` there.
+
+`CF_PAGES_URL` is set automatically on Pages builds, but it is the URL of *that
+deployment* (`https://<hash>.mygosub.pages.dev`), not your production domain.
+Don't feed it into `baseURL`: canonical links, `og:url`, the sitemap and the RSS
+feed would all point at a different hash domain on every deploy. Keep a stable
+`baseURL` in `hugo.toml` instead.
