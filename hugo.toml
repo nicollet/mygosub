@@ -1,0 +1,22 @@
+baseURL = 'https://mygosub.com/'
+locale = 'en-us'
+title = 'Xavier blog'
+theme = "henry"
+
+[params]
+	ExternalLinkIndicator = "»"
+
+[[params.authors]]
+	name = "Xavier"
+	url = "https://mygosub.com"
+
+[outputs]
+	page = ["HTML"]
+	home = ["HTML","RSS","JSON"]
+	section = ["HTML","RSS"]
+	taxonomy = ["HTML","RSS"]
+
+[outputFormats]
+[outputFormats.RSS]
+	mediatype = "application/rss"
+	baseName = "feed"
