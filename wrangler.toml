@@ -1,0 +1,11 @@
+# Cloudflare **Pages** project configuration (not a Worker).
+# The project name determines the default URL: https://mygosub.pages.dev
+#
+# Because `pages_build_output_dir` is set, deploy this with
+#   npx wrangler pages deploy
+# (directory and project name are read from this file). Plain `wrangler deploy`
+# is the *Workers* command and will fail with "Missing entry-point to Worker
+# script or to assets directory".
+name = "mygosub"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-08"
