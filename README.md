@@ -69,3 +69,14 @@ This builds the site and uploads `public/` to the `mygosub` Pages project.
 To use `mygosub.com` instead of `mygosub.pages.dev`, add the domain under the
 Pages project's **Custom domains** tab, then change `baseURL` in `hugo.toml`
 (and the author URL) to `https://mygosub.com/`.
+
+## License
+
+The site's own code and prose are MIT licensed — see [LICENSE](LICENSE).
+
+Third-party assets keep their own licenses:
+
+- [PaperMod](https://github.com/adityatelange/hugo-PaperMod) — MIT (vendored as a
+  git submodule; its `LICENSE` lives in `themes/PaperMod/`)
+- Google Sans, Stack Sans Headline, Paper Mono — SIL Open Font License 1.1
+  (see `static/fonts/*.txt`)
