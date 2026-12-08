@@ -1,39 +1,102 @@
 baseURL = 'https://mygosub.pages.dev/'
+title = 'mygosub'
+theme = 'PaperMod'
 locale = 'en-us'
-title = 'Xavier blog'
-theme = "henry"
+defaultContentLanguage = 'en'
+enableRobotsTXT = true
+enableEmoji = true
 
-[params]
-	ExternalLinkIndicator = "»"
-	sitename = "mygosub"
+[pagination]
+	pagerSize = 10
 
-	# Site logo: static/images/logo.webp (512x512, converted from logo.jpg).
-	# logo is the full share-card image; the icon variants are the tighter
-	# screen-only crop used for the favicon and the /about/ identity block.
-	# avatar is the RSS channel image (path is static-relative, no leading slash).
-	logo = "/images/logo.webp"
-	icon = "/images/logo-icon.webp"
-	favicon = "/images/logo-icon.webp"
-	avatar = "images/logo.webp"
-
-[[params.authors]]
-	name = "Xavier Nicollet"
-	url = "https://mygosub.pages.dev"
+[taxonomies]
+	tag = 'tags'
+	category = 'categories'
 
 [outputs]
-	page = ["HTML"]
-	home = ["HTML","RSS","JSON"]
-	section = ["HTML","RSS"]
-	taxonomy = ["HTML","RSS"]
-
-[outputFormats]
-[outputFormats.RSS]
-	mediatype = "application/rss"
-	baseName = "feed"
+	home = ['HTML', 'RSS', 'JSON']
+	section = ['HTML', 'RSS']
+	taxonomy = ['HTML', 'RSS']
 
 [markup]
 	[markup.goldmark.renderer]
 		unsafe = true
+	[markup.highlight]
+		# PaperMod ships its own chroma theme in assets/css
+		noClasses = false
+		guessSyntax = true
 
-# Only build this site's own content, not the theme's sample posts.
-ignoreFiles = ['themes/henry/content/.*']
+[params]
+	env = 'production'
+	description = 'Xavier Nicollet, SRE. Random things about Go, SRE and observability.'
+	author = 'Xavier Nicollet'
+	keywords = ['Go', 'SRE', 'observability', 'Kubernetes']
+	defaultTheme = 'dark'
+	disableThemeToggle = false
+	DateFormat = 'January 2, 2006'
+	mainSections = ['posts']
+	ShowReadingTime = true
+	ShowWordCount = true
+	ShowShareButtons = true
+	ShowPostNavLinks = true
+	ShowBreadCrumbs = true
+	ShowCodeCopyButtons = true
+	ShowRssButtonInSectionTermList = true
+	ShowToc = true
+	TocOpen = false
+	ShowAllPagesInArchive = true
+	hideFooter = false
+	disableScrollToTop = false
+	disableSpecial = false
+	# og/twitter fallback image used by layouts/_partials/extend_head.html
+	images = ['/images/logo.webp']
+
+	[params.assets]
+		favicon = '/images/logo-icon.webp'
+		favicon16x16 = '/images/logo-icon.webp'
+		favicon32x32 = '/images/logo-icon.webp'
+		apple_touch_icon = '/images/logo-icon.webp'
+		theme_color = '#1c2b33'
+		msapplication_TileColor = '#1c2b33'
+
+	[params.homeInfoParams]
+		Title = "Hi, I'm Xavier Nicollet"
+		Content = 'SRE. This is where I write about random things: mostly Go, SRE and observability.'
+
+	[params.profileMode]
+		enabled = false
+
+	[[params.socialIcons]]
+		name = 'github'
+		url = 'https://github.com/nicollet'
+
+	[[params.socialIcons]]
+		name = 'x'
+		url = 'https://x.com/xavier_nicollet'
+
+	[[params.socialIcons]]
+		name = 'linkedin'
+		url = 'https://www.linkedin.com/in/xnicollet/'
+
+	[[params.socialIcons]]
+		name = 'rss'
+		url = '/posts/index.xml'
+
+[menu]
+	[[menu.main]]
+		identifier = 'writing'
+		name = 'Writing'
+		url = '/posts/'
+		weight = 10
+
+	[[menu.main]]
+		identifier = 'tags'
+		name = 'Tags'
+		url = '/tags/'
+		weight = 20
+
+	[[menu.main]]
+		identifier = 'about'
+		name = 'About'
+		url = '/about/'
+		weight = 30

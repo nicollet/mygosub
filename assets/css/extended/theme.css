@@ -1,0 +1,12 @@
+/* Palette matching the previous Henry-based look (dark teal, not neutral grey). */
+:root[data-theme="dark"] {
+    --theme: #1c2b33;
+    --entry: #24343d;
+    --primary: #eef3f5;
+    --secondary: #a2b4bd;
+    --tertiary: #33474f;
+    --content: #dbe4e8;
+    --code-block-bg: #16232a;
+    --code-bg: #24343d;
+    --border: #2b3f4a;
+}

@@ -1,9 +1,11 @@
-# The theme's header links to demo sections. Point them at this site's content.
+# Old Henry URLs → PaperMod URLs (PaperMod serves the section at /posts/ and the
+# feed at /index.xml, so keep the old entry points working).
+
 /blog/*   /posts/:splat  301
 /blog     /posts/        301
 /blog/    /posts/        301
 /letter   /posts/        301
 /letter/  /posts/        301
-/about    /              301
-/about/   /              301
-/rss      /feed.xml      301
+
+/rss      /index.xml     301
+/feed.xml /index.xml     301

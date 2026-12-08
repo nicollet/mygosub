@@ -1,25 +1,18 @@
 # MyGoSub Xavier Nicollet's blog
 
-A Hugo blog using the [Henry](https://github.com/kaushikgopal/henry-hugo) theme,
-with Tailwind CSS.
+A Hugo blog using the [PaperMod](https://github.com/adityatelange/hugo-PaperMod)
+theme. No CSS build step: PaperMod ships its own stylesheets, and site tweaks live in
+`assets/css/extended/`.
 
 ## Local development
 
 Requirements:
 
-- Hugo `0.171.2` (or newer)
-- Node.js 22 (see `.nvmrc`)
+- Hugo `0.171.2` (or newer; PaperMod needs >= `0.158.0`)
+- Node.js 22 (see `.nvmrc`) — only for `wrangler` deploys, not for building the site
 
 ```sh
-npm ci
-npm run css          # generate assets/css/output.css
-hugo server --buildDrafts
-```
-
-To rebuild the CSS while developing, run this in a second terminal:
-
-```sh
-npm run css:watch
+hugo server --buildDrafts     # or: npm run dev
 ```
 
 The theme is a git submodule. After a fresh clone:
@@ -27,6 +20,14 @@ The theme is a git submodule. After a fresh clone:
 ```sh
 git submodule update --init --recursive
 ```
+
+### Site customisations (all outside the theme)
+
+- `hugo.toml` — menus, social icons, `mainSections = ["posts"]`, favicon/og images
+- `assets/css/extended/theme.css` — dark palette (`#1c2b33` teal)
+- `assets/css/extended/fonts.css` + `static/fonts/` — Google Sans, Stack Sans Headline, Paper Mono
+- `assets/css/extended/about.css` — `/about/` identity block
+- `static/_redirects` — old Henry URLs (`/blog/*`, `/letter/*`, `/feed.xml`) → new ones
 
 ## Deploying to Cloudflare Pages
 
@@ -47,8 +48,7 @@ The site is configured for a Pages project named `mygosub`, which gives the URL
    - `NODE_VERSION` = `22`
 5. Set the project name to `mygosub` and deploy.
 
-`npm run build` initializes the theme submodule, compiles Tailwind, and runs a
-minified Hugo build.
+`npm run build` initializes the theme submodule and runs a minified Hugo build.
 
 ### Option 2: Direct upload
 
