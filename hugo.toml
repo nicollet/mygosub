@@ -1,14 +1,24 @@
-baseURL = 'https://mygosub.com/'
+baseURL = 'https://mygosub.pages.dev/'
 locale = 'en-us'
 title = 'Xavier blog'
 theme = "henry"
 
 [params]
 	ExternalLinkIndicator = "»"
+	sitename = "mygosub"
+
+	# Site logo: static/images/logo.webp (512x512, converted from logo.jpg).
+	# logo is the full share-card image; the icon variants are the tighter
+	# screen-only crop used for the favicon and the /about/ identity block.
+	# avatar is the RSS channel image (path is static-relative, no leading slash).
+	logo = "/images/logo.webp"
+	icon = "/images/logo-icon.webp"
+	favicon = "/images/logo-icon.webp"
+	avatar = "images/logo.webp"
 
 [[params.authors]]
-	name = "Xavier"
-	url = "https://mygosub.com"
+	name = "Xavier Nicollet"
+	url = "https://mygosub.pages.dev"
 
 [outputs]
 	page = ["HTML"]
@@ -20,3 +30,10 @@ theme = "henry"
 [outputFormats.RSS]
 	mediatype = "application/rss"
 	baseName = "feed"
+
+[markup]
+	[markup.goldmark.renderer]
+		unsafe = true
+
+# Only build this site's own content, not the theme's sample posts.
+ignoreFiles = ['themes/henry/content/.*']

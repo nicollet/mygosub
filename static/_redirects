@@ -1,0 +1,9 @@
+# The theme's header links to demo sections. Point them at this site's content.
+/blog/*   /posts/:splat  301
+/blog     /posts/        301
+/blog/    /posts/        301
+/letter   /posts/        301
+/letter/  /posts/        301
+/about    /              301
+/about/   /              301
+/rss      /feed.xml      301

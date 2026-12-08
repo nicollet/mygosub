@@ -1,0 +1,42 @@
+/* site Tailwind entry point */
+
+@import "tailwindcss";
+@import "../../themes/henry/assets/css/fonts.css";
+@import "../../themes/henry/assets/css/theme.css";
+@import "../../themes/henry/assets/css/henry.css";
+
+/* theme HEAD uses --color-hbg-lightest but never defines it */
+@theme {
+  --color-hbg-lightest: #24343d;
+}
+
+/* ---------------------------------------------------------------------------
+   Wider reading column on desktop.
+   The theme sizes both the header/nav column and the post body with
+   .blog-content-width (w-75%, max-w-33rem = 528px). Bump the cap to 38rem
+   (608px) from 64rem (1024px) up. Left unlayered on purpose: unlayered rules
+   beat the theme's @layer utilities defaults, and the theme's own
+   table-of-contents rules are more specific, so they still win where a
+   desktop TOC rail needs the narrower column.
+   --------------------------------------------------------------------------- */
+@media (min-width: 64rem) {
+  .blog-content-width,
+  .blog-content-width + .post-content > *:not(figure.full-bleed):not(hr) {
+    max-width: 38rem;
+  }
+}
+
+/* The header is position:fixed and single pages only get top padding at md+, so a
+   page without a table of contents (e.g. /about/, or any post with no headings)
+   starts flush at the top and its title hides behind the header on mobile. */
+@media (width < 64rem) {
+  section.post:not(:has(.table-of-contents-mobile)) {
+    padding-top: 4rem;
+  }
+}
+
+/* On section-less pages (/about/) the identity block written in the content already
+   shows the name, so the small "Xavier Nicollet" byline under the title is a dupe. */
+section.post.section- .post-author {
+  display: none;
+}

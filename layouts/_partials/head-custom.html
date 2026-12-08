@@ -1,0 +1,23 @@
+{{/* Site override of themes/henry/layouts/_partials/head-custom.html — adds the site logo. */}}
+{{ $title := partial "get-title-for-site.html" . }}
+<link href='{{ "feed.xml" | absURL }}' rel="alternate" type="application/rss+xml" title="{{ $title }}" />
+<link href='{{ "feed.xml" | absURL }}' rel="feed" type="application/rss+xml" title="{{ $title }}" />
+
+{{/* Favicon. The theme's head.html only links a favicon if static/images/favicon.png
+     or static/favicon.ico exists; neither does here, so link the webp logo explicitly.
+     Note: iOS ignores webp for apple-touch-icon — add a PNG if you want a home-screen icon. */}}
+{{ with .Site.Params.logo }}
+<link rel="icon" href="{{ . | relURL }}" type="image/webp">
+{{ end }}
+
+{{/* Default share image for pages/posts that have no cover of their own. */}}
+{{ if not (partial "get-featured-image.html" .) }}
+{{ with .Site.Params.logo }}
+<meta property="og:image" content="{{ . | absURL }}">
+<meta name="twitter:image" content="{{ . | absURL }}">
+{{ end }}
+{{ end }}
+
+{{/*  Preferably set this similar to your --color-hbg from theme.css */}}
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1c2b33">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c2b33">

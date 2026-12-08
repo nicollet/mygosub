@@ -31,7 +31,7 @@ How is this related to github copilot? Would you ask.
 Nowadays, any text editor, including vim, including your fancy IDE (Integrated Development Environment), will have syntax highlighting.
 They will also have auto-completion, integrated near real time linters, debuggers, directory trees, git integration...
 
-Paradoxically, I switched from Joe to Emacs, then vim, because how social pressure.
+Paradoxically, I switched from Joe to Emacs, then vim, because of social pressure.
 This pressure is coming back again. I've even heard people say that they would fire anyone not using copilot.
 
 ## Shoud you be fired for not using copilot?

@@ -1,0 +1,20 @@
+{
+  "name": "mygosub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Xavier's blog, built with Hugo and deployed on Cloudflare Pages",
+  "scripts": {
+    "css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css",
+    "css:watch": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --watch",
+    "build": "(test -d themes/henry/layouts || git submodule update --init --recursive) && npm run css && hugo --gc --minify --cleanDestinationDir",
+    "deploy": "npm run build && npx --yes wrangler pages deploy public --project-name mygosub",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
