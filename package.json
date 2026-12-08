@@ -5,7 +5,7 @@
   "description": "Xavier's blog, built with Hugo and deployed on Cloudflare Pages",
   "scripts": {
     "build": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && hugo --gc --minify --cleanDestinationDir",
-    "dev": "hugo server --buildDrafts",
+    "dev": "hugo server --buildDrafts --renderToMemory",
     "deploy": "npm run build && npx --yes wrangler pages deploy public --project-name mygosub",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

@@ -12,8 +12,12 @@ Requirements:
 - Node.js 22 (see `.nvmrc`) — only for `wrangler` deploys, not for building the site
 
 ```sh
-hugo server --buildDrafts     # or: npm run dev
+npm run dev     # hugo server --buildDrafts --renderToMemory
 ```
+
+`--renderToMemory` matters: without it the dev server writes into `public/`, so a
+running dev server can leave `http://localhost:1313/...` URLs (and unminified
+output) in the directory that `npm run deploy` uploads.
 
 The theme is a git submodule. After a fresh clone:
 
