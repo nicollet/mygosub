@@ -33,20 +33,68 @@ git submodule update --init --recursive
 - `assets/css/extended/about.css` — `/about/` identity block
 - `static/_redirects` — old Henry URLs (`/blog/*`, `/letter/*`, `/feed.xml`) → new ones
 
-## Deploying to Cloudflare Workers (Static Assets)
+## Deploying
 
-The site is a static Hugo build deployed as a **Worker with Static Assets**
-(`wrangler.toml` → `[assets] directory = "./public"`, no Worker script). It is
-served from <https://mygosub.xnicollet.workers.dev>.
+Two Cloudflare **Workers with Static Assets** serve the same Hugo build:
+
+| Environment | Worker | URL | Access |
+|---|---|---|---|
+| production | `mygosub` | <https://mygosub.xnicollet.workers.dev> | public |
+| dev | `mygosub-dev` | <https://mygosub-dev.xnicollet.workers.dev> | HTTP Basic Auth (user `dev`) |
+
+Both are plain static Workers (`[assets] directory = "./public"`, no Pages project).
+The only difference is that the dev Worker adds `dev/worker.js` in front of the
+assets to check a password, and builds with the dev `baseURL` so its canonical
+links / sitemap / RSS point at the dev hostname.
+
+One-time setup per machine:
 
 ```sh
-npx wrangler login        # once, opens a browser
-npm run deploy            # build + wrangler deploy
+npx wrangler login
 ```
 
-`npm run deploy` runs a minified Hugo build and uploads `public/` as the Worker's
-assets. `npm run preview` does the same but serves it locally through
-`wrangler dev`, so `_headers`/`_redirects` behave like production.
+### Production
+
+```sh
+npm run deploy
+```
+
+Builds minified output and runs `wrangler deploy` → <https://mygosub.xnicollet.workers.dev>
+
+### Dev (password protected)
+
+```sh
+npm run deploy:dev
+```
+
+Builds with `--baseURL https://mygosub-dev.xnicollet.workers.dev/` and runs
+`wrangler deploy -c wrangler.dev.toml` → <https://mygosub-dev.xnicollet.workers.dev>
+
+- username: `dev`
+- password: stored in the Worker **secret** `DEV_PASSWORD` (never in the repo)
+
+Every request, including static files, is checked against it: the dev Worker uses
+`run_worker_first = true`, so assets cannot bypass the gate. Responses also carry
+`X-Robots-Tag: noindex, nofollow`.
+
+#### Change the dev password
+
+```sh
+printf '%s' 'the-new-password' | npx wrangler secret put DEV_PASSWORD -c wrangler.dev.toml
+```
+
+The secret is applied to a new version immediately. If the old password still
+works, run `npm run deploy:dev` once. Browsers cache Basic Auth credentials per
+host, so test in a private window (or restart the browser) after changing it.
+
+#### Local preview of the gated dev Worker
+
+`wrangler dev` reads secrets from `.dev.vars` (gitignored):
+
+```sh
+printf 'DEV_USER=dev\nDEV_PASSWORD=some-local-password\n' > .dev.vars
+npm run preview:dev      # serves the dev build on http://localhost:8787
+```
 
 ### Dashboard (Git-connected) deploys
 
@@ -58,7 +106,8 @@ assets. `npm run preview` does the same but serves it locally through
 - Environment variables: `HUGO_VERSION=0.171.2`, `NODE_VERSION=22`
 
 `public/` must not be published as an output directory — the Worker config uploads
-the assets itself.
+the assets itself. The dev Worker is deployed from the CLI (`npm run deploy:dev`),
+not from Git, so password changes never appear in the repo.
 
 ### Custom domain
 

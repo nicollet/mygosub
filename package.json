@@ -5,10 +5,13 @@
   "description": "Xavier's blog, built with Hugo and deployed on Cloudflare Pages",
   "scripts": {
     "build": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && hugo --gc --minify --cleanDestinationDir",
+    "build:dev": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && hugo --gc --minify --cleanDestinationDir --baseURL https://mygosub-dev.xnicollet.workers.dev/",
     "dev": "hugo server --buildDrafts --renderToMemory",
     "deploy": "npm run build && npx --yes wrangler deploy",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "preview": "npm run build && npx --yes wrangler dev"
+    "deploy:dev": "npm run build:dev && npx --yes wrangler deploy -c wrangler.dev.toml",
+    "preview": "npm run build && npx --yes wrangler dev",
+    "preview:dev": "npm run build:dev && npx --yes wrangler dev -c wrangler.dev.toml",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "Xavier Nicollet",

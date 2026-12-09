@@ -1,0 +1,21 @@
+# Deploy with: npm run deploy:dev  (a.k.a. wrangler deploy -c wrangler.dev.toml)
+# Serves the same ./public build as production, but behind HTTP Basic Auth.
+#
+# The password is NOT in this file: it lives in the Worker secret DEV_PASSWORD
+# (set with `wrangler secret put DEV_PASSWORD -c wrangler.dev.toml`). See README.
+name = "mygosub-dev"
+main = "dev/worker.js"
+compatibility_date = "2026-12-08"
+workers_dev = true
+preview_urls = false
+
+[vars]
+DEV_USER = "dev"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# Route every request through the Worker so auth is checked before anything is
+# served. Without this, matching static files would bypass Basic Auth entirely.
+run_worker_first = true

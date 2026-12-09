@@ -8,3 +8,6 @@ node_modules/
 
 # OS / editor cruft
 .DS_Store
+
+# Local secrets for `wrangler dev` (DEV_PASSWORD etc.)
+.dev.vars
