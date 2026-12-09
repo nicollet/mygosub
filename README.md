@@ -125,24 +125,3 @@ Third-party assets keep their own licenses:
   git submodule; its `LICENSE` lives in `themes/PaperMod/`)
 - Google Sans, Stack Sans Headline, Paper Mono — SIL Open Font License 1.1
   (see `static/fonts/*.txt`)
-
-## Deploy troubleshooting
-
-**`It seems that you have run `wrangler deploy` on a Pages project`**
-
-Something is telling wrangler this is a Pages project. For this repo that can only
-be `pages_build_output_dir` in `wrangler.toml` (or a leftover Deploy command of
-`wrangler pages deploy`). The Worker setup uses `[assets] directory = "./public"`
-instead — the two markers are mutually exclusive.
-
-**`Missing entry-point to Worker script or to assets directory`**
-
-Wrangler found neither a `main` script nor an `[assets]` block. Check that
-`wrangler.toml` still has the `[assets]` section and that `public/` exists (run
-`npm run build` first).
-
-**`error code: 1042` when loading the workers.dev URL**
-
-Per Cloudflare's docs that means no Worker is serving that hostname — the Worker
-has not been deployed yet, or its `workers.dev` route is disabled in
-**Workers → mygosub → Settings → Domains & Routes**.
