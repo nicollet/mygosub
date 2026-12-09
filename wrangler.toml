@@ -9,6 +9,10 @@
 # Pages project, and `wrangler deploy` then refuses to run.
 name = "mygosub"
 compatibility_date = "2026-12-08"
+# Serve the site at https://mygosub.xnicollet.workers.dev (this is now explicit so
+# wrangler stops warning about the defaults it would apply anyway).
+workers_dev = true
+preview_urls = true
 
 [assets]
 directory = "./public"
