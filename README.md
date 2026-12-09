@@ -33,42 +33,38 @@ git submodule update --init --recursive
 - `assets/css/extended/about.css` — `/about/` identity block
 - `static/_redirects` — old Henry URLs (`/blog/*`, `/letter/*`, `/feed.xml`) → new ones
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers (Static Assets)
 
-The site is configured for a Pages project named `mygosub`, which gives the URL
-<https://mygosub.pages.dev>.
-
-### Option 1: Git integration (recommended)
-
-1. Push this repository to GitHub/GitLab.
-2. In the Cloudflare dashboard go to **Workers & Pages → Create → Pages →
-   Connect to Git**, and select the repository.
-3. Use these build settings:
-   - **Build command:** `npm run build`
-   - **Build output directory:** `public`
-   - **Root directory:** `/` (repository root)
-4. Add these environment variables (Production and Preview):
-   - `HUGO_VERSION` = `0.171.2`
-   - `NODE_VERSION` = `22`
-5. Set the project name to `mygosub` and deploy.
-
-`npm run build` initializes the theme submodule and runs a minified Hugo build.
-
-### Option 2: Direct upload
+The site is a static Hugo build deployed as a **Worker with Static Assets**
+(`wrangler.toml` → `[assets] directory = "./public"`, no Worker script). It is
+served from <https://mygosub.xnicollet.workers.dev>.
 
 ```sh
-npm ci
-npx wrangler login
-npm run deploy
+npx wrangler login        # once, opens a browser
+npm run deploy            # build + wrangler deploy
 ```
 
-This builds the site and uploads `public/` to the `mygosub` Pages project.
+`npm run deploy` runs a minified Hugo build and uploads `public/` as the Worker's
+assets. `npm run preview` does the same but serves it locally through
+`wrangler dev`, so `_headers`/`_redirects` behave like production.
+
+### Dashboard (Git-connected) deploys
+
+**Workers & Pages → mygosub → Settings → Build:**
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Root directory: `/`
+- Environment variables: `HUGO_VERSION=0.171.2`, `NODE_VERSION=22`
+
+`public/` must not be published as an output directory — the Worker config uploads
+the assets itself.
 
 ### Custom domain
 
-To use `mygosub.com` instead of `mygosub.pages.dev`, add the domain under the
-Pages project's **Custom domains** tab, then change `baseURL` in `hugo.toml`
-(and the author URL) to `https://mygosub.com/`.
+Attach `mygosub.com` under **Workers → mygosub → Settings → Domains & Routes →
+Add custom domain**, then change `baseURL` in `hugo.toml` (and the author URL in
+`params.authors`) to `https://mygosub.com/` and redeploy.
 
 ## License
 
@@ -83,22 +79,21 @@ Third-party assets keep their own licenses:
 
 ## Deploy troubleshooting
 
-**`[WARNING] It seems that you have run `wrangler deploy` on a Pages project` /
-`[ERROR] Missing entry-point to Worker script or to assets directory`**
+**`It seems that you have run `wrangler deploy` on a Pages project`**
 
-Something is running the *Workers* command against this Pages project.
-`wrangler deploy` looks for a Worker entry point (`main`) or an `[assets]` block,
-neither of which a Pages project has. Fix it by using the Pages command:
+Something is telling wrangler this is a Pages project. For this repo that can only
+be `pages_build_output_dir` in `wrangler.toml` (or a leftover Deploy command of
+`wrangler pages deploy`). The Worker setup uses `[assets] directory = "./public"`
+instead — the two markers are mutually exclusive.
 
-- Local: `npm run deploy` (runs `wrangler pages deploy public --project-name mygosub`).
-- Dashboard: **Workers & Pages → mygosub → Settings → Build**, then
-  - Build command: `npm run build`
-  - Build output directory: `public`
-  - Deploy command: `npx wrangler pages deploy` (or leave it empty — Pages uploads the
-    output directory itself). Do **not** leave `npx wrangler deploy` there.
+**`Missing entry-point to Worker script or to assets directory`**
 
-`CF_PAGES_URL` is set automatically on Pages builds, but it is the URL of *that
-deployment* (`https://<hash>.mygosub.pages.dev`), not your production domain.
-Don't feed it into `baseURL`: canonical links, `og:url`, the sitemap and the RSS
-feed would all point at a different hash domain on every deploy. Keep a stable
-`baseURL` in `hugo.toml` instead.
+Wrangler found neither a `main` script nor an `[assets]` block. Check that
+`wrangler.toml` still has the `[assets]` section and that `public/` exists (run
+`npm run build` first).
+
+**`error code: 1042` when loading the workers.dev URL**
+
+Per Cloudflare's docs that means no Worker is serving that hostname — the Worker
+has not been deployed yet, or its `workers.dev` route is disabled in
+**Workers → mygosub → Settings → Domains & Routes**.

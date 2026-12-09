@@ -1,4 +1,4 @@
-baseURL = 'https://mygosub.pages.dev/'
+baseURL = 'https://mygosub.xnicollet.workers.dev/'
 title = 'mygosub'
 theme = 'PaperMod'
 locale = 'en-us'
