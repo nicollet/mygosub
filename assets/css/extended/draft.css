@@ -1,0 +1,33 @@
+/*
+ * Draft marker.
+ *
+ * Hugo treats `draft = true` purely as a build-time filter: with --buildDrafts
+ * the page renders exactly like a published one. PaperMod emits a small pencil
+ * icon (.entry-hint) for such pages, which is easy to miss. Turn it into an
+ * explicit badge on lists, archives and single pages.
+ *
+ * This can only ever appear in a build that included drafts (npm run build:dev,
+ * npm run dev, npm run deploy:dev); `npm run build` / `deploy` omit them.
+ */
+.entry-hint {
+    color: #cf222e;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+:root[data-theme="dark"] .entry-hint {
+    color: #ff7b72;
+}
+
+.entry-hint::after {
+    content: "DRAFT";
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.7;
+    padding: 0 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+}

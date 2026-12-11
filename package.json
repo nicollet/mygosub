@@ -4,9 +4,9 @@
   "private": true,
   "description": "Xavier's blog, built with Hugo and deployed on Cloudflare Pages",
   "scripts": {
-    "build": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && hugo --gc --minify --cleanDestinationDir",
-    "build:dev": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && hugo --gc --minify --cleanDestinationDir --baseURL https://mygosub-dev.xnicollet.workers.dev/",
-    "dev": "hugo server --buildDrafts --renderToMemory",
+    "build": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && PATH=\"$HOME/.local/bin:$PATH\" hugo --gc --minify --cleanDestinationDir",
+    "build:dev": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && PATH=\"$HOME/.local/bin:$PATH\" hugo --gc --minify --cleanDestinationDir --buildDrafts --baseURL https://mygosub-dev.xnicollet.workers.dev/",
+    "dev": "PATH=\"$HOME/.local/bin:$PATH\" hugo server --buildDrafts --renderToMemory",
     "deploy": "npm run build && npx --yes wrangler deploy",
     "deploy:dev": "npm run build:dev && npx --yes wrangler deploy -c wrangler.dev.toml",
     "preview": "npm run build && npx --yes wrangler dev",

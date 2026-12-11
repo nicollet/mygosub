@@ -87,15 +87,6 @@ The secret is applied to a new version immediately. If the old password still
 works, run `npm run deploy:dev` once. Browsers cache Basic Auth credentials per
 host, so test in a private window (or restart the browser) after changing it.
 
-#### Local preview of the gated dev Worker
-
-`wrangler dev` reads secrets from `.dev.vars` (gitignored):
-
-```sh
-printf 'DEV_USER=dev\nDEV_PASSWORD=some-local-password\n' > .dev.vars
-npm run preview:dev      # serves the dev build on http://localhost:8787
-```
-
 ### Dashboard (Git-connected) deploys
 
 **Workers & Pages → mygosub → Settings → Build:**
