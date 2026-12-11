@@ -128,7 +128,8 @@ Surveys* 6(4), 1974, p. 268.
 The next step is query behaviour: what the gateway can serve, how selective a
 query is, what it costs to fetch a few series instead of the whole day, and
 whether that — together with object storage — justifies Parquet over the
-already-efficient TSDB.
+already-efficient TSDB. That comparison is in
+[Querying Parquet vs Prometheus TSDB Through Thanos](parquet-thanos-2).
 
 *The generator and data files live in [`generate/`](./generate/), and the
 OpenMetrics → TSDB block step is documented in [`generate/README`](./generate/README).*
