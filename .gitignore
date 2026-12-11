@@ -11,3 +11,6 @@ node_modules/
 
 # Local secrets for `wrangler dev` (DEV_PASSWORD etc.)
 .dev.vars
+
+# Wrangler local working state (cache, miniflare state, local D1/KV/R2)
+.wrangler/

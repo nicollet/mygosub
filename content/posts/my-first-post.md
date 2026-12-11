@@ -1,8 +1,15 @@
 +++
 title = 'My First Post'
 date = 2023-12-20T15:19:32Z
-draft = true
+draft = false
 +++
+## This is an old post
+
+Please read [my real first post instead](my-second-first-post).  There I talk about those subjects 3 years after.  I've never published this one, but I felt I should leave it here just for context.
+
+So, if you are interested in old blog archeology, that predate generative AI, here it is:
+
+
 ## Should you use Copilot?
 
 If vim is now my only editor for coding, and pretty much everything about

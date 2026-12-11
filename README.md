@@ -19,6 +19,28 @@ npm run dev     # hugo server --buildDrafts --renderToMemory
 running dev server can leave `http://localhost:1313/...` URLs (and unminified
 output) in the directory that `npm run deploy` uploads.
 
+### Previewing the built Worker locally
+
+```sh
+npm run preview       # build with drafts + http://localhost:8787/, then wrangler dev
+npm run preview:dev   # same build, served through the password gate
+```
+
+Don't preview with the deploy build (`npm run build`): it bakes
+`baseURL = https://mygosub.xnicollet.workers.dev/` into every link, so the page served
+on `localhost:8787` points back at the deployed site. The home page itself is local,
+but the first thing you click (post title, `Writing`, `Tags`, `About`) leaves the
+preview and lands on the old deployment. `build:local` keeps `baseURL` on
+`http://localhost:8787/`, so the whole preview stays local.
+
+The local preview includes drafts (they get the DRAFT badge from
+`assets/css/extended/draft.css`). To check what will actually ship, use
+`npm run build` — it drops drafts and restores the production URL.
+
+Keep the preview on port 8787: `wrangler dev` silently moves to 8788 when 8787 is
+busy, and the links baked into the page would still say `:8787` (pointing at the
+older, still-running session).
+
 The theme is a git submodule. After a fresh clone:
 
 ```sh

@@ -6,11 +6,12 @@
   "scripts": {
     "build": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && PATH=\"$HOME/.local/bin:$PATH\" hugo --gc --minify --cleanDestinationDir",
     "build:dev": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && PATH=\"$HOME/.local/bin:$PATH\" hugo --gc --minify --cleanDestinationDir --buildDrafts --baseURL https://mygosub-dev.xnicollet.workers.dev/",
+    "build:local": "(test -d themes/PaperMod/layouts || git submodule update --init --recursive) && PATH=\"$HOME/.local/bin:$PATH\" hugo --gc --minify --cleanDestinationDir --buildDrafts --baseURL http://localhost:8787/",
     "dev": "PATH=\"$HOME/.local/bin:$PATH\" hugo server --buildDrafts --renderToMemory",
     "deploy": "npm run build && npx --yes wrangler deploy",
     "deploy:dev": "npm run build:dev && npx --yes wrangler deploy -c wrangler.dev.toml",
-    "preview": "npm run build && npx --yes wrangler dev",
-    "preview:dev": "npm run build:dev && npx --yes wrangler dev -c wrangler.dev.toml",
+    "preview": "npm run build:local && npx --yes wrangler dev",
+    "preview:dev": "npm run build:local && npx --yes wrangler dev -c wrangler.dev.toml",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
