@@ -29,7 +29,8 @@ every series into the Querier.
 Everything runs locally with podman host networking. The Parquet files are read
 from the local filesystem for now; MinIO/S3 is a later step.
 
-There is a github repository if anyone wants to reproduce locally.  I tried this on a 10 year old linux Debian laptop.  Feel free to check it out.
+There is a GitHub repository if anyone wants to reproduce locally. I tried this on a
+10-year-old Debian Linux laptop. Feel free to check it out.
 
 ## Setup
 
@@ -79,7 +80,8 @@ query, sequentially, against a warm OS cache. We report p50 and p95 latency.
 ## Correctness
 
 Same queries, same data, same result (ish).
-The small TSDB differences come from where PromQL is evaluated, but nothing that would diverge from a production Prometheus setup.
+The small TSDB differences come from where PromQL is evaluated, but nothing that
+would make it diverge from a production Prometheus setup.
 
 ## Conclusions
 
@@ -91,9 +93,9 @@ In distributed mode the Querier sends subqueries to a leaf QueryAPI endpoint:
 - the connector forwards them to Prometheus over HTTP;
 - the Parquet gateway evaluates them against Parquet files.
 
-### 1. Simple & instant queries still favor Prometheus:
+### 2. Simple and instant queries still favor Prometheus
 
-For a single series, the TSDB path is fastest, but we are still in the same sub second range.
+For a single series, the TSDB path is fastest, but we are still in the same sub-second range.
 
 | Query | TSDB | Connector | Parquet |
 |---|---:|---:|---:|
@@ -112,9 +114,9 @@ The connector pushes `count` into Prometheus, which does the counting
 internally. The TSDB Querier path has to enumerate the matching series through
 StoreAPI, which is more expensive than returning a single number.
 
-But we are still within the sub second range.
+But we are still within the sub-second range.
 
-### 1. Full-range aggregations is where Parquet shines
+### 3. Full-range aggregations are where Parquet shines
 
 Scanning 12 hours and 25k series:
 
@@ -125,24 +127,27 @@ Scanning 12 hours and 25k series:
 
 The distributed Parquet Querier is **2.3× faster than the TSDB path**.
 
-
-### 5. Summary
+### 4. Summary
 
 **Parquet is the clear win for full-range scans, TSDB still
 wins selective queries, and the PromQL connector is a useful pushdown bridge for
 operations that benefit from doing work inside Prometheus**.
 
-Parquet is then really useful for historical data, that will naturally see long range and aggregated queries, leaving the short term to the Prometheus servers.
+Parquet is then really useful for historical data, which will naturally see
+long-range and aggregated queries, leaving the short term to the Prometheus
+servers.
 
-Based on those results, I would then seriously consider enabling Parquet with Thanos in production.
+Based on those results, I would seriously consider enabling Parquet with Thanos in
+production.
 
 ## What's next
 
-This is a warm-cache, local-filesystem benchmark. Those followups can be tried:
+This is a warm-cache, local-filesystem benchmark. Those follow-ups can be tried:
 
 - repeat it against MinIO/S3,
 - measure cold-cache and concurrent queries,
 - add more selective and label-heavy queries,
 - and test with a larger, noisier dataset.
 
-But we could investigate other ways of compressing the values, the timestamps, and the labels.  Stay tuned for the next experiments!
+We could also investigate other ways of compressing the values, the timestamps,
+and the labels. Stay tuned for the next experiments!
