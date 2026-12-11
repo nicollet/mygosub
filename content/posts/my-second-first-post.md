@@ -2,10 +2,11 @@
 title = 'My second first post'
 date = 2026-12-08T00:00:00Z
 draft = false
+hiddenInHomeList = true
 tags = ['ai', 'tools']
 +++
 
-At the end of 2023, I wrote my first post on this blog, but never published it and kept it for myself.
+At the end of 2023, I wrote my [first post](my-first-post) on this blog, but never published it and kept it for myself.
 
 ## What I wrote
 
