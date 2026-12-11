@@ -2,7 +2,6 @@
 title = 'My second first post'
 date = 2026-12-08T00:00:00Z
 draft = false
-hiddenInHomeList = true
 tags = ['ai', 'tools']
 +++
 

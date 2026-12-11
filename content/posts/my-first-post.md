@@ -2,6 +2,7 @@
 title = 'My First Post'
 date = 2023-12-20T15:19:32Z
 draft = false
+hiddenInHomeList = true
 +++
 ## This is an old post
 
