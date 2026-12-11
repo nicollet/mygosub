@@ -1,0 +1,5 @@
+{{- /* Project-level override of PaperMod's extend_head hook (empty in the theme). */ -}}
+{{- if .Draft }}
+{{- /* Built with --buildDrafts: keep unfinished work out of search indexes and feeds. */}}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
