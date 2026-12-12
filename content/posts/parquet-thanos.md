@@ -37,7 +37,7 @@ is a good reference.
 
 We need a realistic chunk of metrics data. A first attempt uses a perfectly
 smooth counter: the value goes up by exactly one every 30 seconds. That
-compresses far too well, so a second generator (`generate/gen_natural.py`)
+compresses far too well, so a second generator ([`generate/gen_natural.py`](https://github.com/nicollet/thanos-parquet-experiment/blob/main/generate/gen_natural.py))
 produces 12 hours of natural-looking synthetic
 [OpenMetrics](https://github.com/prometheus/OpenMetrics) data, ending one week ago.
 
@@ -131,5 +131,5 @@ whether that — together with object storage — justifies Parquet over the
 already-efficient TSDB. That comparison is in
 [Querying Parquet vs Prometheus TSDB Through Thanos](parquet-thanos-2).
 
-*The generator and data files live in [`generate/`](./generate/), and the
-OpenMetrics → TSDB block step is documented in [`generate/README`](./generate/README).*
+*The generator and data files live in [`generate/`](https://github.com/nicollet/thanos-parquet-experiment/tree/main/generate), and the
+OpenMetrics → TSDB block step is documented in [`generate/README`](https://github.com/nicollet/thanos-parquet-experiment/blob/main/generate/README).*

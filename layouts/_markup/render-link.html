@@ -1,0 +1,20 @@
+{{- /*
+  Markdown link render hook: resolves links written relative to the current page
+  (e.g. [other post](parquet-thanos-2) or [notes](notes.md)) to their final URL,
+  and FAILS the build when no page matches — that is the broken-link check.
+  Link targets with any other extension (pdf, zip, images, ...) are treated as
+  static files and passed through unchanged.
+*/ -}}
+{{- $dest := .Destination -}}
+{{- $u := urls.Parse $dest -}}
+{{- $isRelative := and (not $u.IsAbs) (not (hasPrefix $dest "/")) (not (hasPrefix $dest "#")) -}}
+{{- $ext := path.Ext $u.Path -}}
+{{- if and $isRelative (or (eq $ext "") (eq $ext ".md")) -}}
+  {{- with or (.Page.GetPage $dest) (.Page.Resources.Get $dest) -}}
+<a href="{{ .RelPermalink }}">{{ $.Text }}</a>
+  {{- else -}}
+    {{- errorf "%s: broken link %q" $.Page.File.Path $dest -}}
+  {{- end -}}
+{{- else -}}
+<a href="{{ $dest | safeURL }}">{{ .Text }}</a>
+{{- end -}}
